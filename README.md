@@ -24,6 +24,7 @@ own cargo and receive in-app notifications when something changes.
 - [Tech stack](#tech-stack)
 - [Getting started](#getting-started)
 - [Demo accounts](#demo-accounts)
+- [Screenshots](#screenshots)
 - [Running the tests](#running-the-tests)
 - [REST API and Postman](#rest-api-and-postman)
 - [External integrations](#external-integrations)
@@ -250,6 +251,22 @@ created with the `customer` role.
 
 ---
 
+## Screenshots
+
+Captured from the live deployment (<https://cargotrace-uas.infinityfreeapp.com>)
+using the Group C demo dataset and the administrator account.
+
+| | |
+| --- | --- |
+| **Login**<br><img src="docs/screenshots/01-login.png" alt="Login page" width="620"> | **Register**<br><img src="docs/screenshots/02-register.png" alt="Register page" width="620"> |
+| **Dashboard**<br><img src="docs/screenshots/03-dashboard.png" alt="Dashboard with KPIs and charts" width="620"> | **Shipments**<br><img src="docs/screenshots/04-shipments.png" alt="Shipment list with filters" width="620"> |
+| **Shipment detail**<br><img src="docs/screenshots/05-shipment-detail.png" alt="Shipment detail, timeline and route map" width="620"> | **Live map**<br><img src="docs/screenshots/06-live-map.png" alt="Live shipment map" width="620"> |
+| **Exceptions**<br><img src="docs/screenshots/07-exceptions.png" alt="Exception list" width="620"> | **Notifications**<br><img src="docs/screenshots/08-notifications.png" alt="Notification inbox" width="620"> |
+| **Carriers**<br><img src="docs/screenshots/09-carriers.png" alt="Carrier master data" width="620"> | **Locations**<br><img src="docs/screenshots/10-locations.png" alt="Location master data" width="620"> |
+| **Users**<br><img src="docs/screenshots/11-users.png" alt="User roles" width="620"> | **Audit logs**<br><img src="docs/screenshots/12-audit-logs.png" alt="Audit log" width="620"> |
+
+---
+
 ## Running the tests
 
 The test suite uses SQLite `:memory:` (configured in `phpunit.xml`), so it does
@@ -334,7 +351,7 @@ public/           css/app.css, js/app.js
 routes/           web.php, api.php
 tests/            39 feature and unit tests
 postman/          Collection + environment
-docs/             ERD.md, ARCHITECTURE.md, API.md
+docs/             ERD.md, ARCHITECTURE.md, API.md, deployment guides, screenshots/
 ```
 
 The web and API controllers both call the same service layer, so business rules
