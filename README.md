@@ -265,6 +265,17 @@ using the Group C demo dataset and the administrator account.
 | **Carriers**<br><img src="docs/screenshots/09-carriers.png" alt="Carrier master data" width="620"> | **Locations**<br><img src="docs/screenshots/10-locations.png" alt="Location master data" width="620"> |
 | **Users**<br><img src="docs/screenshots/11-users.png" alt="User roles" width="620"> | **Audit logs**<br><img src="docs/screenshots/12-audit-logs.png" alt="Audit log" width="620"> |
 
+### API collection run (Newman)
+
+The Postman collection was executed with Newman against the local API
+(`http://127.0.0.1:8000`): **21 requests, 4 assertions, 0 failures**.
+
+| | | |
+| --- | --- | --- |
+| **Run summary**<br><img src="docs/screenshots/13-postman-summary.png" alt="Newman run summary" width="470"> | **Request detail**<br><img src="docs/screenshots/14-postman-detail.png" alt="Postman request detail" width="470"> | **Response body**<br><img src="docs/screenshots/15-postman-response.png" alt="Postman response body" width="470"> |
+
+The bearer token in the request headers is redacted in the screenshot.
+
 ---
 
 ## Running the tests
@@ -297,10 +308,13 @@ Coverage highlights:
 - **Auth:** `Authorization: Bearer <token>` from `POST /api/login`
 - **Full reference:** [docs/API.md](docs/API.md)
 
+Replace `<demo-password>` with your `CARGOTRACE_DEMO_PASSWORD`; the Postman
+environment exposes it as `demo_password`.
+
 ```bash
 TOKEN=$(curl -s -X POST http://127.0.0.1:8000/api/login \
   -H "Accept: application/json" -H "Content-Type: application/json" \
-  -d '{"email":"admin@cargotrace.test","password":"password"}' \
+  -d '{"email":"admin@cargotrace.test","password":"<demo-password>"}' \
   | php -r "echo json_decode(stream_get_contents(STDIN), true)['token'];")
 
 curl -s "http://127.0.0.1:8000/api/shipments?status=IN_TRANSIT&delayed=1" \
@@ -310,7 +324,9 @@ curl -s "http://127.0.0.1:8000/api/shipments?status=IN_TRANSIT&delayed=1" \
 Endpoints cover auth, dashboard, shipments, lifecycle, tracking, exceptions,
 carriers, and locations. Import `postman/CargoTrace.postman_collection.json`
 with `postman/CargoTrace.postman_environment.json` to run the full flow; the
-test scripts capture the token and created shipment/exception IDs automatically.
+test scripts capture the token and created shipment/exception IDs
+automatically. Set `demo_password` to match your `CARGOTRACE_DEMO_PASSWORD`
+(the default is `password`).
 
 ---
 

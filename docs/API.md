@@ -20,9 +20,13 @@ for this academic project and is served under `/api`.
 ```json
 {
   "email": "admin@cargotrace.test",
-  "password": "password"
+  "password": "<demo-password>"
 }
 ```
+
+`<demo-password>` is the value of `CARGOTRACE_DEMO_PASSWORD` (see
+[Demo accounts](../README.md#demo-accounts)); the Postman collection reads it
+from the `demo_password` environment variable.
 
 Response `200 OK`:
 
@@ -585,7 +589,7 @@ BASE=http://127.0.0.1:8000/api
 # 1) Login and capture the token
 TOKEN=$(curl -s -X POST "$BASE/login" \
   -H "Accept: application/json" -H "Content-Type: application/json" \
-  -d '{"email":"admin@cargotrace.test","password":"password"}' \
+  -d '{"email":"admin@cargotrace.test","password":"<demo-password>"}' \
   | php -r "echo json_decode(stream_get_contents(STDIN), true)['token'];")
 
 # 2) List delayed in-transit shipments

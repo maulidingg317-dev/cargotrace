@@ -46,7 +46,7 @@
                 "exec": [
                   "pm.test('login succeeds', function () { pm.response.to.have.status(200); });",
                   "const body = pm.response.json();",
-                  "if (body.token) { pm.collectionVariables.set('token', body.token); }"
+                  "if (body.token) { pm.collectionVariables.set('token', body.token); pm.environment.set('token', body.token); }"
                 ],
                 "type": "text/javascript"
               }
@@ -57,7 +57,7 @@
             "header": [],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"email\": \"admin@cargotrace.test\",\n  \"password\": \"password\"\n}",
+              "raw": "{\n  \"email\": \"admin@cargotrace.test\",\n  \"password\": \"{{demo_password}}\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -99,7 +99,7 @@
             "header": [],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"name\": \"Example Customer\",\n  \"email\": \"example.customer@example.test\",\n  \"password\": \"secret-password\",\n  \"password_confirmation\": \"secret-password\"\n}",
+              "raw": "{\n  \"name\": \"Example Customer\",\n  \"email\": \"customer.{{$timestamp}}@example.test\",\n  \"password\": \"secret-password\",\n  \"password_confirmation\": \"secret-password\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -136,23 +136,6 @@
               ]
             },
             "description": "Returns the authenticated user."
-          }
-        },
-        {
-          "name": "Logout",
-          "request": {
-            "method": "POST",
-            "header": [],
-            "url": {
-              "raw": "{{base_url}}/logout",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "logout"
-              ]
-            },
-            "description": "Revokes the current Sanctum token."
           }
         }
       ]
@@ -650,6 +633,23 @@
           }
         }
       ]
+    },
+    {
+      "name": "Logout",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/logout",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "logout"
+          ]
+        },
+        "description": "Revokes the current Sanctum token."
+      }
     }
   ]
 }
