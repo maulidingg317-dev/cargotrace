@@ -1,0 +1,35 @@
+<?php
+
+/**
+ * Fallback front controller for cPanel accounts where the document root
+ * cannot be changed away from public_html.
+ *
+ * Layout assumed:
+ *   /home/CPUSER/cargotrace/       <- full Laravel application
+ *   /home/CPUSER/public_html/      <- contents of cargotrace/public
+ *
+ * If your application folder has a different name, change $appPath below.
+ */
+
+use Illuminate\Contracts\Http\Kernel;
+use Illuminate\Http\Request;
+
+define('LARAVEL_START', microtime(true));
+
+$appPath = dirname(__DIR__).'/cargotrace';
+
+if (file_exists($maintenance = $appPath.'/storage/framework/maintenance.php')) {
+    require $maintenance;
+}
+
+require $appPath.'/vendor/autoload.php';
+
+$app = require_once $appPath.'/bootstrap/app.php';
+
+$kernel = $app->make(Kernel::class);
+
+$response = $kernel->handle(
+    $request = Request::capture()
+)->send();
+
+$kernel->terminate($request, $response);

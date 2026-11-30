@@ -1,0 +1,36 @@
+<?php
+
+/**
+ * Front controller for InfinityFree, where the web root is always "htdocs".
+ *
+ * Layout assumed:
+ *   /htdocs/                  <- contents of the project's public/ folder
+ *   /htdocs/cargotrace-app/   <- the full Laravel application
+ *
+ * If you renamed the application folder, change $appPath below.
+ * If you managed to upload the application *outside* htdocs (some FTP
+ * clients allow it), use dirname(__DIR__).'/cargotrace-app' instead.
+ */
+
+use Illuminate\Contracts\Http\Kernel;
+use Illuminate\Http\Request;
+
+define('LARAVEL_START', microtime(true));
+
+$appPath = __DIR__.'/cargotrace-app';
+
+if (file_exists($maintenance = $appPath.'/storage/framework/maintenance.php')) {
+    require $maintenance;
+}
+
+require $appPath.'/vendor/autoload.php';
+
+$app = require_once $appPath.'/bootstrap/app.php';
+
+$kernel = $app->make(Kernel::class);
+
+$response = $kernel->handle(
+    $request = Request::capture()
+)->send();
+
+$kernel->terminate($request, $response);

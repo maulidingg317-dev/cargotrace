@@ -1,0 +1,16 @@
+# Place this file INSIDE the Laravel application folder
+# (htdocs/cargotrace-app/.htaccess).
+#
+# On InfinityFree the web root cannot be moved away from htdocs, so the
+# application folder lives under it. These rules deny all direct web access
+# to .env, vendor/, storage/, and everything else in the app folder.
+
+<IfModule mod_authz_core.c>
+    Require all denied
+</IfModule>
+
+# Apache 2.2 fallback
+<IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+</IfModule>
