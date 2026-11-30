@@ -1,0 +1,99 @@
+/* CargoTrace — small additions on top of Tailwind (CDN build) */
+
+body {
+    font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+}
+
+.map-canvas {
+    height: 340px;
+    width: 100%;
+    border-radius: 0.75rem;
+    z-index: 0;
+}
+
+.leaflet-container {
+    font-family: inherit;
+}
+
+/* Tracking timeline */
+.timeline {
+    position: relative;
+    padding-left: 1.75rem;
+}
+
+.timeline::before {
+    content: '';
+    position: absolute;
+    left: 0.4375rem;
+    top: 0.35rem;
+    bottom: 0.35rem;
+    width: 2px;
+    background: #e2e8f0;
+}
+
+.timeline-item {
+    position: relative;
+    padding-bottom: 1.35rem;
+}
+
+.timeline-item:last-child {
+    padding-bottom: 0;
+}
+
+.timeline-dot {
+    position: absolute;
+    left: -1.75rem;
+    top: 0.15rem;
+    width: 0.9375rem;
+    height: 0.9375rem;
+    border-radius: 9999px;
+    background: #fff;
+    border: 3px solid #0d9488;
+    box-shadow: 0 0 0 3px #f1f5f9;
+}
+
+.timeline-dot.is-exception {
+    border-color: #dc2626;
+}
+
+.json-box {
+    max-height: 12rem;
+    overflow: auto;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.72rem;
+    line-height: 1.45;
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+.sidebar-link.is-active {
+    background: rgb(13 148 136 / 0.14);
+    color: #0f766e;
+    font-weight: 600;
+}
+
+.sidebar-link.is-active .sidebar-icon {
+    color: #0d9488;
+}
+
+table.data-table th {
+    font-weight: 600;
+    color: #475569;
+    font-size: 0.72rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+@media print {
+    .no-print,
+    aside,
+    nav,
+    button {
+        display: none !important;
+    }
+
+    main {
+        padding: 0 !important;
+    }
+}
